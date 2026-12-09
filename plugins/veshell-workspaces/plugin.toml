@@ -1,0 +1,17 @@
+id          = "veshell/workspaces"
+name        = "Veshell Workspaces & Taskbar"
+version     = "1.0.0"
+plugin_api  = 54
+author      = "community"
+license     = "MIT-0"
+description = "Zero-gap 48x48 Veshell-style workspace rail and full-height window tab strip for Umbriel."
+
+[[widget]]
+id              = "workspaces"
+entry           = "widget.luau"
+hover_highlight = false
+
+[[widget]]
+id              = "taskbar"
+entry           = "taskbar.luau"
+hover_highlight = false

@@ -1,0 +1,171 @@
+# Veshell-styled Noctalia v5 configuration for Umbriel.
+# Place at ~/.config/noctalia/config.toml (or under $NOCTALIA_CONFIG_HOME/noctalia/config.toml)
+# and install plugins/veshell-workspaces to ~/.local/share/noctalia/plugins/veshell-workspaces.
+
+[bar]
+order = ["left", "top"]
+
+# Left 48px vertical rail (Veshell ScreenPanel: 48x48 primary_container corner
+# launcher block at top-left, zero-gap 48x48 workspace tiles, utility icons at bottom).
+# Listed first in [bar].order so its 48px exclusive zone owns the top-left
+# corner and [bar.top] starts flush at x = 48.
+[bar.left]
+enabled = true
+position = "left"
+thickness = 48
+scale = 1.0
+background_opacity = 1.0
+capsule = false
+capsule_thickness = 1.0
+capsule_fill = "primary_container"
+capsule_foreground = "on_primary_container"
+capsule_radius = 0
+# Controls ghost hover-pill padding for capsule-less widgets too; 11 * 1.25 = 13.75px
+# each side gives ~48x48 hover boxes for the 20px end-lane icons (must be an integer).
+capsule_padding = 11
+concave_edge_corners = false
+font_family = "Roboto"
+font_scale = 1.0
+font_weight = 500
+margin_ends = 0
+margin_edge = 0
+panel_overlap = 0
+radius = 0
+padding = 0
+widget_spacing = 0
+shadow = false
+start = ["launcher", "veshell_workspaces"]
+center = []
+end = ["notifications", "spacer_2", "control-center", "spacer_3", "session", "spacer_4"]
+
+# Top 48px horizontal window tab strip + right-aligned status items
+# (Veshell WorkspacePanel + StatusTopPanel). Matching thickness = 48 aligns
+# its bottom edge with the 48x48 top-left corner launcher block.
+[bar.top]
+enabled = true
+position = "top"
+thickness = 48
+scale = 1.0
+background_opacity = 1.0
+capsule = false
+concave_edge_corners = false
+font_family = "Roboto"
+font_scale = 1.0
+font_weight = 500
+margin_ends = 0
+margin_edge = 0
+panel_overlap = 0
+radius = 0
+padding = 0
+widget_spacing = 10
+shadow = false
+start = ["veshell_taskbar"]
+center = []
+end = ["media", "tray", "network", "bluetooth", "volume", "clock", "spacer_5"]
+
+[shell]
+font_family = "Roboto"
+polkit_agent = true
+umbriel_audio_provider_enabled = true
+umbriel_overview_type_to_launch_enabled = true
+
+[shell.animation]
+enabled = true
+speed = 1.0
+
+[shell.panel]
+transparency_mode = "glass"
+borders = true
+border_color = "outline_variant"
+border_width = 1.0
+shadow = true
+list_item_background = true
+
+[shell.launcher]
+category_icons_only = true
+layout = "simple"
+show_app_actions = true
+
+[theme]
+source = "wallpaper"
+mode = "dark"
+pure_black_dark = false
+wallpaper_scheme = "m3-content"
+
+[notification]
+enable_daemon = true
+layer = "overlay"
+
+[plugins]
+enabled = ["veshell/workspaces"]
+
+[widget.launcher]
+capsule = true
+# 16 * 2.0 = 32px icon + 2 * (4 * 2.0) = 16px vertical padding ->
+# exact 48x48 corner block (8px padding all around), flush with [bar.top].
+scale = 2.0
+capsule_padding = 4
+glyph = "compass"
+# Optional: replace the built-in glyph with a custom SVG/PNG (e.g. your distro logo):
+# custom_image = "~/Pictures/Icons/distro-logo.svg"
+# custom_image_colorize = true
+
+[widget.veshell_workspaces]
+type = "veshell/workspaces:workspaces"
+capsule = false
+scale = 1.0
+
+[widget.veshell_taskbar]
+type = "veshell/workspaces:taskbar"
+capsule = false
+scale = 1.0
+
+[widget.notifications]
+scale = 1.25
+
+[widget.control-center]
+scale = 1.25
+
+[widget.session]
+scale = 1.25
+
+[widget.spacer_2]
+type = "spacer"
+# 28px vs 2 * 13.75px hover pad -> flush 48x48 hover boxes with zero overlap.
+length = 28
+
+[widget.spacer_3]
+type = "spacer"
+length = 28
+
+[widget.spacer_4]
+type = "spacer"
+length = 14
+
+[widget.spacer_5]
+type = "spacer"
+length = 8
+
+[widget.clock]
+format = "{:%H:%M}"
+tooltip_format = "{:%A, %B %-d, %Y}"
+
+[widget.clock.actions]
+left = "panel-toggle control-center calendar"
+
+[widget.network]
+show_label = false
+vpn_status = "replace"
+show_vpn_label = false
+
+[widget.volume]
+show_label = false
+
+[widget.volume.actions]
+left = "volume-mute"
+scroll_up = "volume-up 2%"
+scroll_down = "volume-down 2%"
+
+[widget.tray]
+drawer = false
+match_adjacent_spacing = true
